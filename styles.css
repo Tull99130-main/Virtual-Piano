@@ -1,0 +1,822 @@
+/* ===== Notification Styles ===== */
+.notification-container {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 12px;
+    pointer-events: none;
+}
+.notification {
+    min-width: 220px;
+    max-width: 340px;
+    background: linear-gradient(180deg, #232323 0%, #181818 100%);
+    border: 2px solid #FF8300;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    color: #e0e0e0;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 18px 32px 18px 18px;
+    margin-bottom: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+    position: relative;
+    pointer-events: auto;
+}
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.notification-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, #FF8300 0%, #FF8300 100%);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    transition: width 2.2s linear;
+    z-index: 1;
+}
+.notification-close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #FF8300;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2;
+    padding: 0;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+.notification-close:hover {
+    background: rgba(255,131,0,0.1);
+}
+/* ===== Body & Layout ===== */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* header above piano */
+    justify-content: flex-start;
+    align-items: center;
+    background: #222;
+    font-family: 'Montserrat', sans-serif;
+    gap: 20px; /* space between header and piano */
+}
+
+/* ===== Edit Box Overlay ===== */
+
+.edit-box-overlay {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 820px;
+    max-width: 90vw;
+    height: 368px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #232323 0%, #181818 100%);
+    border: 2px solid #FF8300;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    margin-top: 0;
+    margin-left: 0;
+}
+.header {
+    position: relative;
+}
+.edit-box-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.edit-box-textarea {
+    width: calc(100% - 64px);
+    height: 320px;
+    margin: 16px 16px 0 16px;
+    background: #181818;
+    color: #e0e0e0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    resize: none;
+    outline: none;
+    box-shadow: none;
+    font-family: 'Courier New', monospace;
+    display: block;
+}
+.edit-box-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 0 12px;
+    position: relative;
+}
+.edit-box-go {
+    background: none;
+    border: 2px solid #FF8300;
+    color: #FF8300;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 4px 48px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    margin-right: 4px;
+}
+.edit-box-go:hover {
+    background: rgba(255,131,0,0.1);
+}
+.edit-box-info {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.4rem;
+    cursor: not-allowed;
+    padding: 0 8px;
+    border-radius: 50%;
+}
+.edit-box-copy {
+    background: none;
+    border: none;
+    color: #e0e0e0;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 0 8px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+}
+.edit-box-copy:hover {
+    color: #FF8300;
+    background: rgba(255,131,0,0.1);
+}
+.edit-box-close {
+    background: none;
+    border: none;
+    color: #FF8300;
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    margin: 0;
+    padding: 0;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+    z-index: 10;
+}
+.edit-box-overlay {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 820px;
+    max-width: 90vw;
+    height: 368px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #232323 0%, #181818 100%);
+    border: 2px solid #FF8300;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    margin-top: 0;
+    margin-left: 0;
+}
+
+/* ===== Sustain Indicator Button ===== */
+.sustain-indicator {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FF8300;
+    background: rgba(34,34,34,0.7);
+    border: 1px solid #FF8300;
+    border-radius: 6px;
+    padding: 6px 18px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    margin-right: 16px;
+    margin-bottom: 8px;
+    align-self: flex-start;
+}
+.sustain-indicator.sustain-on {
+    background: rgba(255,131,0,0.15);
+    color: #FF8300;
+}
+
+/* ===== Header Box ===== */
+.header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+background: linear-gradient(
+        to bottom,
+        #3C3C3C 0%,
+        #222222 4%,
+        #000000 15%,
+        #212020 50%,
+        #000000 85%,
+        #191919 96%,
+        #343434 100%
+    );
+    width: 820px;        /* original width */
+    max-width: 90vw;     /* scale down on small screens */
+    height: 92px;       /* compact header like the screenshot */
+    max-height: 20vh;
+    padding: 12px 28px;  /* tighter padding */
+    border-radius: 8px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+}
+
+/* Overlay visibility states */
+
+/* By default the header box is always visible (gradient background). */
+/* We toggle the internal content by applying/removing the `hero` class on the header. */
+.header {
+        /* keep the subtle elevation always */
+        box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.02);
+        background: linear-gradient(
+        to bottom,
+        #3C3C3C 0%,
+        #222222 4%,
+        #000000 15%,
+        #212020 50%,
+        #000000 85%,
+        #191919 96%,
+        #343434 100%
+    );
+        border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* thin glossy highlight at top */
+.header::after{
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 6px;
+    height: 10px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.06), rgba(255,255,255,0.0));
+    border-top-left-radius: 8px; border-top-right-radius: 8px;
+    pointer-events: none;
+}
+
+/* Hero / center text */
+.header-hero {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+/* make header/ui text non-selectable to prevent copy/paste */
+.header .section-title,
+.header .play-text,
+.header .hero-title,
+.header .hero-sub,
+.header .note,
+.header .note-sub,
+.header .history-text {
+    user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    cursor: default; /* ensure text cursor doesn't appear */
+}
+
+/* Key Display Styling */
+.key-display {
+    position: absolute;
+    left: 12px; /* Inset from header edge - inside header */
+    right: 48px; /* Leave room for icon grid but extend history closer */
+    top: 50%;
+    /* start slightly higher and invisible; we'll animate into place */
+    transform: translateY(-44%);
+    height: 68%;
+    display: flex; /* keep in DOM so opacity/transform can be animated */
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    pointer-events: none; /* disable interaction when hidden */
+    transition: opacity 220ms cubic-bezier(.2,.9,.2,1), transform 220ms cubic-bezier(.2,.9,.2,1);
+    z-index: 10; /* ensure key-display sits below the back-arrow and center-divider */
+}
+
+/* Show key display in key-mode */
+.header.key-mode .key-display {
+    /* make visible and interactive when key-mode is active */
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%);
+    justify-content: flex-start;
+    max-width: calc(100% - 120px); /* Account for icons */
+}
+
+/* Hide hero content in key mode */
+.header.key-mode .header-hero {
+    display: none;
+}
+
+/* Notation display (left side) */
+.notation-display {
+    display: flex;
+    align-items: center;
+    margin-left: 48px; /* Fixed position from left edge */
+    min-width: 60px; /* Fixed width to prevent movement */
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.current-note {
+    display: flex;
+    align-items: center;
+}
+
+.note-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    width: 40px; /* Fixed width to prevent shifting */
+}
+
+.horizontal-divider {
+    width: 42px;
+    height: 1px;
+    background-color: #838383;
+    opacity: 10;
+}
+
+.note {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #FF8300;
+    text-shadow: 0 0 10px rgba(255, 131, 0, 0.5);
+    letter-spacing: 1px;
+    text-align: center; /* Center the text */
+    width: 100%; /* Take full width of container */
+}
+
+.note-sub {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #FF8300;
+    text-shadow: 0 0 10px rgba(255, 131, 0, 0.5);
+    letter-spacing: 1px;
+    text-align: center; /* Center the text */
+    width: 100%; /* Take full width of container */
+}
+
+/* Key display divider (matches center divider exactly) */
+.key-display-divider {
+    width: 1px;
+    height: 100%;
+    background-color: #838383;
+    opacity: 0.95;
+    margin: 0 8px; /* Tighter margin around divider */
+    flex-shrink: 0; /* Prevent divider from shrinking */
+    pointer-events: none; /* prevent text selection */
+    user-select: none; /* prevent text selection */
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    -moz-user-select: none;
+}
+
+/* Note history (right side) */
+.note-history {
+    flex: 1;
+    height: 68px; /* Fixed height for 4 lines of text */
+    overflow-y: auto; /* allow manual vertical scroll */
+    overflow-x: hidden;
+    text-align: left;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    margin-right: -48px; /* Space before icon grid */
+}
+
+/* Hide scrollbar for Chrome/Safari/Opera but keep scrolling functional */
+.note-history::-webkit-scrollbar { width: 100; height: 0; }
+
+.history-text {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #717171;
+    font-family: 'Courier New', monospace; /* fixed-width font for even character spacing */
+    letter-spacing: 0; /* remove letter spacing for exact character width */
+    line-height: 17px; /* exact line height to fit 4 lines in 68px */
+    white-space: pre; /* preserve whitespace exactly */
+    overflow-wrap: normal; /* prevent word wrapping */
+    padding-right: 8px;
+    display: block; /* normal flow so container can scroll */
+}
+
+/* make interactive icons show pointer cursor only on the glyphs; keep edit/back pointer */
+.edit-icon, .back-arrow { cursor: pointer; }
+
+/* search layout: keep the icon clickable and outside the input hit area */
+.search-wrapper { position: relative; }
+.search-wrapper i { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); cursor: pointer; pointer-events: auto; }
+.search-bar { width: calc(100% - 30px); padding-right: 34px; }
+
+.hero-title {
+    color: #636363; /* requested color */
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+    font-weight: 800;
+    font-style: italic; /* make title italic */
+    text-shadow: 0 0 6px rgba(0,0,0,0.35);
+}
+
+.hero-sub {
+    color: #636363; /* requested color */
+    font-size: 0.8rem;
+    margin-top: 6px;
+    font-weight: 700;
+    font-style: normal; /* keep subtitle non-italic */
+    text-shadow: 0 0 3px rgba(0,0,0,0.12);
+}
+
+/* thin center divider between hero text and icon grid */
+.center-divider {
+    position: absolute;
+    right: 90px; /* positioned just left of the right-aligned icon grid */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 68%;
+    background-color: #838383; /* match main .divider color */
+    box-shadow: none; /* remove gradient/gloss */
+    opacity: 0; /* hidden by default (main screen) */
+    transition: opacity 220ms ease;
+    pointer-events: none; /* prevent text selection */
+    z-index: 25; /* place divider above key-display but below back-arrow */
+    user-select: none; /* prevent text selection */
+}
+
+/* Left back arrow */
+.back-arrow {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+    color: #b7b7b7;
+    cursor: pointer;
+    opacity: 0.9;
+    z-index: 30; /* keep the back-arrow on top so it's clickable */
+}
+
+.back-arrow:hover { color: #fff; }
+
+/* Right icons placed further right and laid out in a 2x2 grid */
+.right-icons {
+    position: absolute;
+    right: 18px; /* far-right aligned */
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    grid-template-columns: repeat(2, 32px);
+    grid-template-rows: repeat(2, 32px);
+    gap: 0px; /* minimal spacing between icons */
+    align-items: stretch; /* stretch cells to fill grid */
+    justify-items: stretch; /* stretch items to fill cells */
+    z-index: 40; /* place icons above the key-display so they are clickable */
+}
+
+
+.right-icons.grid .grid-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    pointer-events: auto; /* allow interaction */
+    cursor: pointer;
+    /* keep the element clickable but visually icon-only */
+    border-radius: 0; /* icon look (no rounded button) */
+    background: transparent; /* ensure transparent */
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+    position: relative; /* establish positioning context */
+}
+
+/* Ensure the icon fills the entire button area */
+.right-icons.grid .grid-btn i,
+.right-icons.grid .grid-btn svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer; /* pointer only when over the glyph itself */
+}
+
+.right-icons.grid .grid-btn i { font-size: 22px; color: #636363; }
+
+.right-icons.grid .grid-btn:active { transform: scale(0.98); }
+
+/* hover: turn icons white and transition smoothly */
+.right-icons .grid-btn i { transition: color 160ms ease; }
+.right-icons .grid-btn svg, .right-icons .grid-btn svg * { transition: fill 160ms ease, color 160ms ease; }
+
+/* On hover, only change the icon glyph (no button background) */
+.right-icons .grid-btn:hover i { color: #fff !important; }
+.right-icons .grid-btn:hover svg path,
+.right-icons .grid-btn:hover svg polygon,
+.right-icons .grid-btn:hover svg circle,
+.right-icons .grid-btn:hover svg rect { fill: #fff !important; }
+
+/* Remove focus outline for a cleaner icon look */
+.right-icons .grid-btn:focus { outline: none; }
+
+/* Make the floating edit icon sit above overlays and accept pointer events */
+.edit-icon { z-index: 45; pointer-events: auto; }
+
+/* Page 1.2 / hero: make sure icon buttons are fully transparent (icon-only) */
+.header.hero .right-icons .grid-btn,
+.header.key-mode .right-icons .grid-btn {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* image icons used inside grid buttons */
+.grid-img { display: block; }
+.play-img { width: 22px; height: 22px; object-fit: contain; }
+
+/* inline svg play sizing */
+.play-svg { width: 22px; height: 22px; display: block; }
+
+/* size the provided piano-menu play svg to match other icons */
+.piano-menu__played-play svg { width: 22px; height: 22px; display: block; }
+.piano-menu__played-play { display: inline-block; line-height: 1; }
+
+/* restart/edit small icons */
+.piano-menu__played-restart svg { width: 22px; height: 22px; display: block; }
+.piano-menu__played-restart { display: inline-block; line-height: 1; }
+
+/* home/back icon */
+.piano-menu__played-back svg { width: 22px; height: 22px; display: block; }
+.piano-menu__played-back { display: inline-block; line-height: 1; }
+
+/* edit icon sizing */
+.piano-menu__played-edit svg { width: 22px; height: 22px; display: block; }
+.piano-menu__played-edit { display: inline-block; line-height: 1; }
+
+/* smaller left/right sections when hero visible - default (not hero) they are full opacity */
+.small-section { opacity: 1; transition: opacity 240ms ease, transform 240ms ease; }
+
+/* initial: hero elements hidden */
+.header .header-hero { opacity: 0; transform: translate(-50%, -54%); transition: opacity 280ms ease, transform 280ms ease; }
+.header .right-icons .grid-btn { opacity: 0; transform: translateY(-6px); transition: opacity 260ms ease, transform 260ms ease; }
+.header .back-arrow { opacity: 0; pointer-events: none; }
+
+/* hide main divider in hero and key modes */
+.header.hero .divider,
+.header.key-mode .divider { 
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 220ms ease; 
+}
+
+/* show center divider in hero and key modes */
+.header.hero .center-divider { opacity: 0.95; }
+.header.key-mode .center-divider { opacity: 0.95; }
+
+/* hero mode: show hero text and right icons, hide small sections */
+.header.hero .header-hero { opacity: 1; transform: translate(-50%, -50%); }
+.header.hero .right-icons .grid-btn { opacity: 0.95; transform: translateY(0); }
+.header.hero .back-arrow { opacity: 0.95; pointer-events: auto; }
+.header.hero .small-section { opacity: 0; transform: translateY(-4px); pointer-events: none; }
+
+/* hide the floating edit icon when hero mode is active so grid edit is primary */
+.header.hero .edit-icon { opacity: 0; pointer-events: none; transform: translateY(-2px); }
+
+/* key mode: show key display and right icons, hide other elements */
+.header.key-mode .key-display { opacity: 1; transform: translateY(-50%); }
+.header.key-mode .right-icons .grid-btn { opacity: 0.95; transform: translateY(0); }
+.header.key-mode .back-arrow { opacity: 0.95; pointer-events: auto; }
+.header.key-mode .small-section { opacity: 0; transform: translateY(-4px); pointer-events: none; }
+.header.key-mode .edit-icon { opacity: 0; pointer-events: none; }
+.header.key-mode .header-hero { opacity: 0; pointer-events: none; }
+ .header.key-mode .center-divider { opacity: 0.95; }
+
+/* Header Sections */
+.section {
+    flex: 1 1 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 150px;
+    margin: 0 10px;
+}
+
+.section.right {
+    align-items: flex-start;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 1.4rem; /* fixed size, consistent look */
+    text-transform: uppercase;
+    color: #FF8300;
+    text-shadow: 0 0 8px rgba(255, 131, 0, 0.53);
+    margin: 0 0 5px 0;
+    font-weight: 700;
+}
+
+/* Search Box */
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    background: rgba(34,34,34,0.4);
+    border: 1px solid #666;
+    border-radius: 6px;
+    padding: 6px 10px;
+    width: 220px;
+    box-sizing: border-box;
+    backdrop-filter: blur(4px);
+}
+
+.search-bar {
+    background: transparent;
+    border: none;
+    color: #ccc;
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 100%;
+    outline: none;
+    padding-right: 6px;
+}
+
+.search-wrapper i {
+    color: #ccc;
+    font-size: 1rem;
+}
+
+/* Divider */
+.divider {
+    width: 0.5px;
+    background-color: #838383;
+    height: 60px;
+    margin: 0 20px;
+}
+
+/* Play Text */
+.play-text {
+    font-size: 0.75rem;
+    color: #939393;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    gap: 8px;
+}
+
+/* Edit Icon */
+.edit-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4e4e4e;
+    transition: color 0.3s ease;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.edit-icon {
+  color: #919191; /* default color */
+  transition: color 0.3s ease;
+}
+
+.edit-icon:hover {
+    color: white;
+}
+
+/* ===== Piano Wrapper ===== */
+.piano-wrapper {
+    overflow-x: auto;
+    width: 95%;
+    display: flex;
+    justify-content: center;
+}
+
+.piano-container {
+    position: relative;
+    min-width: 1400px; /* adjust for number of keys */
+    height: 300px;
+    border-radius: 8px;
+}
+
+/* ===== White Keys ===== */
+.white-key {
+    position: absolute;
+    bottom: 0;
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(to bottom, #fff, #ddd);
+    border: 1px solid #999;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 1;
+    transition: background 0.1s ease;
+}
+
+.white-key.pressed {
+    background: linear-gradient(to bottom, #ccc, #aaa);
+}
+
+/* ===== Black Keys ===== */
+.black-key {
+    position: absolute;
+    width: 24px;
+    height: 60%;
+    background: linear-gradient(to bottom, #000, #333);
+    border: 1px solid #555;
+    border-radius: 4px;
+    top: 0;
+    z-index: 2;
+    cursor: pointer;
+    transition: background 0.1s ease;
+}
+
+.black-key.pressed {
+    background: linear-gradient(to bottom, #333, #000);
+}
+
+/* ===== Labels ===== */
+.label {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+    font-weight: bold;
+}
+
+.white-key .label {
+    font-size: 14px;
+    color: #000;
+    bottom: 50px;
+}
+
+.black-key .label {
+    font-size: 14px;
+    color: #fff;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .header {
+        width: 95vw;
+        height: auto;
+        padding: 15px 15px;
+    }
+    .section-title { font-size: 1.2rem; }
+    .search-bar { font-size: 0.65rem; }
+    .play-text { font-size: 0.65rem; }
+    .search-wrapper i { font-size: 1.2rem; }
+    .edit-icon { font-size: 1.6rem; }
+    .divider { height: 12vw; width: 0.4vw; margin: 0 4vw; }
+    .piano-container { height: 200px; }
+    .white-key { width: 30px; }
+    .black-key { width: 18px; }
+}
+

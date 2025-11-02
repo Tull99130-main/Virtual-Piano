@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Piano - JS Clone</title>
+  <link rel="icon" type="image/png" href="VP-OF.png"/>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Titillium+Web:wght@600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== Sustain Indicator UI ===== -->
+  <div id="sustainIndicator" class="sustain-indicator">SUSTAIN: OFF</div>
+
+  <!-- ===== Backdrop and Speaker Squares ===== -->
+  <div class="main-piano-bg"></div>
+  <div class="piano-speaker left"></div>
+  <div class="piano-speaker right"></div>
+
+  <!-- ===== Header Box ===== -->
+  <div class="header" id="headerOverlay">
+    <!-- ===== Edit Box Overlay (inside header for correct stacking) ===== -->
+    <div id="editBoxOverlay" class="edit-box-overlay" style="display:none;">
+      <textarea id="editBoxTextarea" class="edit-box-textarea"></textarea>
+      <div class="edit-box-controls">
+        <button id="editBoxGo" class="edit-box-go">GO!</button>
+        <button class="edit-box-info" disabled title="Info"><i class='bx bx-info-circle'></i></button>
+        <button id="editBoxCopy" class="edit-box-copy" title="Copy"><i class='bx bx-copy'></i></button>
+      </div>
+      <button id="editBoxClose" class="edit-box-close">✕</button>
+    </div>
+    <!-- left back arrow -->
+    <i class='bx bx-chevron-left back-arrow' id="backArrow" title="Back"></i>
+
+    <!-- center hero content (matches screenshot text) -->
+    <div class="header-hero">
+      <div class="hero-title">Virtual Piano - JS Clone</div>
+      <div class="hero-sub">PRESS A FEW KEYS, EDIT THEM AND AUTO-PLAY TO TEST</div>
+    </div>
+
+    <!-- key display content (shown in third screen) -->
+    <div class="key-display">
+      <!-- notation display (left side) -->
+      <div class="notation-display">
+        <div class="current-note">
+          <div class="note-column">
+            <span class="note">D4</span>
+            <div class="horizontal-divider"></div>
+            <span class="note-sub">y</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- vertical divider -->
+      <div class="key-display-divider"></div>
+
+      <!-- played keys history (right side) -->
+      <div class="note-history">
+        <div class="history-text">mecx0 zx30n vxkhe 48qut eutr5 9wttr</div>
+      </div>
+    </div>
+
+    <!-- thin center divider (visual separator) -->
+    <div class="center-divider" aria-hidden="true"></div>
+
+    <!-- right vertical icons -->
+    <div class="right-icons grid" id="rightIconGrid">
+      <!-- 2x2 grid: top-left, top-right, bottom-left, bottom-right -->
+      <button class="grid-btn" id="btnPlay" title="Play">
+        <span class="piano-menu__played-play">
+                                   <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 566.9 566.9" style="enable-background:new 0 0 566.9 566.9;" xml:space="preserve">
+                                   <style type="text/css">
+                                    .st0{fill:#4e4e4e;}
+                                   </style>
+                                   <g>
+                                    <g>
+                                        <path class="st0" d="M367.7,282.9l-96.2-65.8c-4.4-3-8.9-4.7-12.6-4.7c-7.2,0-11.6,5.8-11.6,15.4v142.3c0,9.7,4.4,15.4,11.6,15.4
+                                            c3.7,0,8.1-1.6,12.6-4.7l96.2-65.8c6.2-4.2,9.6-9.9,9.6-16.1C377.3,292.9,373.9,287.2,367.7,282.9z"></path>
+                                    </g>
+                                   </g>
+                                   <g id="arrows" transform="translate(12.266) rotate(73)">
+                                    <path id="Path_481" class="st0" d="M356.5,52.3C220.7,52.3,110.6-57.7,110.6-193.4c0-63.3,24.4-124.2,68.1-170l-14.2-31.8
+                                        c-7.8-17.6,3.4-29.9,25.2-27.7L317-409.6c21.7,2.3,28.9,18.5,16.1,36.1l-75.2,103.6c-12.8,17.7-28.7,19.8-35.4,4.7l-12.2-27.3
+                                        c-54.5,80.8-33.2,190.5,47.6,245S448.4-14.2,503-95c37.5-55.6,40.3-127.7,7.1-186c-9.8-16.4-4.4-37.7,12-47.5
+                                        c16.4-9.8,37.7-4.4,47.5,12c0.2,0.4,0.5,0.8,0.7,1.3c67.2,118,25.9,268.2-92.1,335.4C441,41.2,399.1,52.3,356.5,52.3L356.5,52.3z"></path>
+                                   </g>
+                                   </svg>
+                                </span>
+      </button>
+
+      <button class="grid-btn" id="btnRestart" title="Restart">
+        <span class="piano-menu__played-restart">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13.449" height="12.63" viewBox="0 0 15 12">
+                                      <g id="_x38_98_x2C__Arrows_x2C__Forward_x2C__Back_x2C__Left" transform="translate(-116 -96)">
+                                        <g id="Group_869" data-name="Group 869" transform="translate(116 96)">
+                                          <g id="Group_868" data-name="Group 868" transform="translate(0 0)">
+                                            <path id="Path_482" data-name="Path 482" d="M116,97.019v10.593a1.019,1.019,0,0,0,2.037,0V97.019a1.019,1.019,0,1,0-2.037,0Z" transform="translate(-116 -96)" fill="#4e4e4e"></path>
+                                            <path id="Path_483" data-name="Path 483" d="M207.683,116.38a.374.374,0,0,0,0,.644l8.947,5.313a.373.373,0,0,0,.542-.448l-1.736-4.8a.764.764,0,0,1,0-.521c1.858-5.362,1.789-5.085,1.789-5.2h0a.376.376,0,0,0-.566-.318Z" transform="translate(-203.772 -110.387)" fill="#4e4e4e"></path>
+                                          </g>
+                                        </g>
+                                      </g>
+                                    </svg>
+
+                                </span>
+      </button>
+
+      <button class="grid-btn" id="btnEditGrid" title="Edit">
+        <span class="piano-menu__played-edit">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" x="0px" y="0px" viewBox="0 0 450 500" xml:space="preserve"><g><g>
+                                        <g>
+                                            <g>
+                                                <polygon points="0,303.947 0,383.947 80,383.947 316.053,147.893 236.053,67.893    " class="active-path" fill="#4E4E4E"></polygon>
+                                                <path d="M377.707,56.053L327.893,6.24c-8.32-8.32-21.867-8.32-30.187,0l-39.04,39.04l80,80l39.04-39.04     C386.027,77.92,386.027,64.373,377.707,56.053z" class="active-path" fill="#4E4E4E"></path>
+                                            </g>
+                                        </g>
+                                    </g></g> </svg>
+                                </span>
+      </button>
+
+      <button class="grid-btn" id="btnHomeGrid" title="Home">
+        <span class="piano-menu__played-back">
+                                    <svg id="home" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15">
+                                      <g>
+                                        <g>
+                                          <path d="M14.748,18.9l-6.73-6.022a.776.776,0,0,0-1.036,0L.252,18.9a.741.741,0,0,0-.2.831.764.764,0,0,0,.717.482H1.845v6.033a.437.437,0,0,0,.441.433H5.975a.437.437,0,0,0,.441-.433V22.579H8.584v3.663a.437.437,0,0,0,.441.433h3.689a.437.437,0,0,0,.441-.433V20.209H14.23a.764.764,0,0,0,.717-.482A.742.742,0,0,0,14.748,18.9Z" transform="translate(0 -13)" fill="#4e4e4e"></path>
+                                        </g>
+                                      </g>
+                                      
+                                    </svg>
+ 
+                                 </span>
+      </button>
+    </div>
+
+    <!-- existing left content (kept but smaller) -->
+    <div class="section small-section">
+      <div class="section-title">SELECT SONG</div>
+      <div class="search-wrapper">
+        <input id="searchInput" class="search-bar" type="text" placeholder="Search music sheets to play...">
+        <i class='bx bx-search'  style='color:#919191'  ></i>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="section right small-section">
+      <div class="section-title">JUST PLAY</div>
+      <div class="play-text">PRESS ANY KEY TO BEGIN PLAYING THE VIRTUAL PIANO</div>
+    </div>
+
+    <!-- edit button stays to toggle the overlay -->
+    <i class='bx bxs-edit edit-icon' id="editToggle"></i>
+  </div>
+
+
+  <!-- ===== Notification Container ===== -->
+  <div id="notificationContainer" class="notification-container"></div>
+
+  <!-- ===== Piano ===== -->
+  <div class="piano-wrapper">
+    <div class="piano-container" id="piano"></div>
+  </div>
+
+  <!-- ===== Tone.js for piano sound ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.39/Tone.min.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
